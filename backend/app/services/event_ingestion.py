@@ -32,8 +32,8 @@ from app.schemas.events.base import (
     EventStatus,
     IndustrialEvent,
 )
+from app.services.event_bus import EventContext, IndustrialEventBus, PublishResult
 from app.services.event_registry import EventRegistry
-from app.services.event_router import EventRouter
 
 logger = structlog.get_logger(__name__)
 
@@ -92,41 +92,31 @@ class EventIngestionService:
         log.debug("event_normalised", severity=event.severity.value)
 
         # -----------------------------------------------------------------
-        # Stage 2: Route
+        # Stage 2: Publish to Event Bus
         # -----------------------------------------------------------------
-        routed_event: IndustrialEvent = await EventRouter.route(event)
-
-        log.debug("event_routed", status=routed_event.status.value)
-
-        # -----------------------------------------------------------------
-        # Stage 3: Persist
-        # -----------------------------------------------------------------
-        persisted_response: EventResponse = await self._repository.create(routed_event)
-
-        log.debug("event_db_written")
-
-        # -----------------------------------------------------------------
-        # Stage 4: Mark PERSISTED with processing timestamp
-        # -----------------------------------------------------------------
-        processed_at = datetime.now(UTC)
-        final_response = await self._repository.update_status(
-            event_id=persisted_response.event_id,
-            status=EventStatus.PERSISTED,
-            processed_at=processed_at,
-        )
+        # The bus executes all subscribers. Database persistence is critical
+        # and executed first (priority 0).
+        correlation_id = str(uuid.uuid4())
+        context = EventContext(session=self._session, correlation_id=correlation_id)
+        
+        publish_result: PublishResult = await IndustrialEventBus.publish(event, context)
 
         latency_ms = (
             (datetime.now(UTC) - pipeline_start).total_seconds() * 1000
         )
 
+        final_response = publish_result.final_event
+
         log.info(
             "event_ingestion_complete",
-            status=EventStatus.PERSISTED.value,
-            severity=persisted_response.severity.value,
+            status=getattr(final_response, "status", EventStatus.PERSISTED).value,
+            severity=getattr(final_response, "severity", event.severity).value,
             latency_ms=round(latency_ms, 2),
+            success_count=len(publish_result.successful_subscribers),
+            failure_count=len(publish_result.failed_subscribers),
         )
 
-        return final_response or persisted_response
+        return final_response
 
     async def get_event(self, event_id: uuid.UUID) -> EventResponse | None:
         """

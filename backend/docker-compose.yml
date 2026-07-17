@@ -87,7 +87,7 @@ services:
   # PostgreSQL — Primary relational database
   # ---------------------------------------------------------------------------
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     container_name: argus_postgres
     restart: unless-stopped
     ports:
@@ -138,6 +138,23 @@ services:
       retries: 5
       start_period: 20s
 
+  # ---------------------------------------------------------------------------
+  # Neo4j — Graph database
+  # ---------------------------------------------------------------------------
+  neo4j:
+    image: neo4j:5
+    container_name: argus_neo4j
+    restart: unless-stopped
+    environment:
+      - NEO4J_AUTH=neo4j/argus_neo4j_password
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - argus_network
+
 # =============================================================================
 # Named Volumes — persists data across container restarts
 # =============================================================================
@@ -148,6 +165,9 @@ volumes:
   redis_data:
     driver: local
     name: argus_redis_data
+  neo4j_data:
+    driver: local
+    name: argus_neo4j_data
 
 # =============================================================================
 # Networks — isolated bridge network for all ARGUS services

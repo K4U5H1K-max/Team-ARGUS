@@ -12,6 +12,9 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- Enable pg_trgm for fuzzy text search (Phase 3+)
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
+-- Enable vector for pgvector (Phase 5+)
+CREATE EXTENSION IF NOT EXISTS vector;
+
 -- Log successful initialization
 DO $$
 BEGIN

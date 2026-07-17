@@ -41,6 +41,17 @@ dependencies = [
 
     # HTTP client (for internal service calls and tests)
     "httpx>=0.28.0",
+
+    # Geospatial Workflow (Phase 3)
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+
+    # Knowledge Engine (Phase 5)
+    "langchain-postgres>=0.0.12",
+    "langchain-huggingface>=0.1.2",
+    "neo4j>=5.23.1",
+    "pgvector>=0.3.2",
+    "sentence-transformers>=3.0.0",
 ]
 
 [dependency-groups]

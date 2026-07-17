@@ -15,6 +15,18 @@ Phase 1 additions:
 
 from fastapi import APIRouter
 
+from app.api.routes import (
+    digital_twin,
+    spatial,
+    risk,
+    knowledge,
+    response,
+    graph,
+    analytics,
+    replay,
+    dashboard,
+    intelligence,
+)
 from app.api.routes.health import router as health_router
 
 # ---------------------------------------------------------------------------
@@ -36,6 +48,17 @@ api_v1_router.include_router(events_router, prefix="/events")
 # ---------------------------------------------------------------------------
 # Phase 2+ routers — add here as implemented
 # ---------------------------------------------------------------------------
+api_v1_router.include_router(digital_twin.router, prefix="/digital-twin", tags=["digital-twin"])
+api_v1_router.include_router(spatial.router, prefix="/spatial", tags=["spatial"])
+api_v1_router.include_router(risk.router, prefix="/risks", tags=["risks"])
+api_v1_router.include_router(knowledge.router, prefix="/knowledge", tags=["knowledge"])
+api_v1_router.include_router(response.router, prefix="/responses", tags=["responses"])
+api_v1_router.include_router(graph.router, prefix="/graph", tags=["graph"])
+api_v1_router.include_router(analytics.router, prefix="/analytics", tags=["analytics"])
+api_v1_router.include_router(replay.router, prefix="/replay", tags=["replay"])
+api_v1_router.include_router(dashboard.router, prefix="/dashboard", tags=["dashboard"])
+api_v1_router.include_router(intelligence.router, prefix="/intelligence", tags=["intelligence"])
+
 # from app.api.routes.auth import router as auth_router
 # api_v1_router.include_router(auth_router, prefix="/auth")
 
