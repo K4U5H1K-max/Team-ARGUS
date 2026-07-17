@@ -1,0 +1,67 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.uv/
+
+# uv cache
+.uv-cache/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Test artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.coveragerc
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
+
+# IDE / Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Environment files (security — never bake secrets into images)
+.env
+.env.local
+.env.*.local
+
+# Documentation build artifacts
+docs/_build/
+site/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
