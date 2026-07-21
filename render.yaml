@@ -5,7 +5,6 @@ services:
   - type: web
     name: argus-backend
     env: docker
-    rootDir: backend
     dockerContext: backend
     dockerfilePath: backend/Dockerfile
     plan: free
@@ -23,7 +22,7 @@ services:
       - key: PORT
         value: "8000"
       - key: SECRET_KEY
-        generateValue: true
+        value: "e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8"
       - key: POSTGRES_HOST
         fromDatabase:
           name: argus-postgres
@@ -63,7 +62,7 @@ services:
   - type: redis
     name: argus-redis
     plan: free
-    ipAllowList: [] # internal access only
+    ipAllowList: []
 
 databases:
   # ---------------------------------------------------------------------------
@@ -73,3 +72,4 @@ databases:
     plan: free
     databaseName: argus_db
     user: argus
+
